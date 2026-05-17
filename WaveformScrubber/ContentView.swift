@@ -8,14 +8,29 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var progress: CGFloat = 0.5
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationStack {
+            List {
+                if let audioURL {
+                    Section("Audio.wav") {
+                        WaveformScrubber(url: audioURL, progress: $progress) { info in
+                            print(info.duration)
+                        } onGestureActive: { status in
+                            
+                        }
+                        .frame(height: 60)
+                    }
+                }
+                
+                Slider(value: $progress)
+            }
+            .navigationTitle("Waveform Scrubber")
         }
-        .padding()
+    }
+    
+    var audioURL: URL? {
+        Bundle.main.url(forResource: "Audio", withExtension: "wav")
     }
 }
 
